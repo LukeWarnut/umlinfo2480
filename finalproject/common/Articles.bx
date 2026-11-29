@@ -15,8 +15,10 @@ class {
         });       
     }
 
-    function allArticles( ){
-        return queryExecute("SELECT * FROM articles",{},{returntype:"array"});
+    function allArticles( active=-1, id=0 ){
+        var extra = active > -1 ? "where active=#active#" : "";
+        extra &= id > 0 ? " and id=#id#" : "";
+        return queryExecute("SELECT * FROM articles #extra#",{},{returntype:"array"});
     }
 
     function getArticleById( required numeric articleId ){
