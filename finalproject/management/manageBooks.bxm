@@ -1,1 +1,58 @@
-manageBooks
+<bx:output>
+<bx:param name="isbn13" default="-1" />
+<bx:set bookService = new finalproject.common.Books() />
+
+<bx:if form.keyExists("isbn13") AND len(trim(form.isbn13))>
+    <bx:set bookService.saveBook(form.isbn13, form.title, form.isbn, form.weight, form.pages) />
+</bx:if>
+
+<bx:set allBooks = bookService.allBooks() />
+
+<div class="row">
+    <div class="col-sm-3">
+        <ul class="list-group">
+            <li>
+                <a href="#cgi.script_name#?tool=manageBooks&isbn13=0">
+                    New
+                </a>
+            </li>
+            <bx:loop array="#allBooks#" index="book">
+                <li>
+                    <a href="#cgi.script_name#?tool=manageBooks&isbn13=#urlEncodedFormat(book.isbn13)#">
+                        #book.title#
+                    </a>
+                </li>
+            </bx:loop>
+        </ul>
+    </div>
+    <div class="col-sm-9">
+        <bx:if isbn13 neq "-1" AND len(trim(isbn13))>
+            <bx:set books = bookService.getBookById(isbn13) />
+            <bx:set bookData = books.len() ? books[1] : {"isbn13":"","title":"","isbn":"","weight":"","pages":""} />
+            <form method="POST" action="#cgi.script_name#?tool=manageBooks">
+                <div class="form-floating mb-3">
+                    <input type="text" class="form-control" id="bookIsbn13" placeholder="ISBN13" name="isbn13" value="#bookData.isbn13#">
+                    <label for="bookIsbn13">ISBN13</label>
+                </div>
+                <div class="form-floating mb-3">
+                    <input type="text" class="form-control" id="bookTitle" placeholder="Title" name="title" value="#bookData.title#">
+                    <label for="bookTitle">Title</label>
+                </div>
+                <div class="form-floating mb-3">
+                    <input type="text" class="form-control" id="bookIsbn" placeholder="ISBN" name="isbn" value="#bookData.isbn#">
+                    <label for="bookIsbn">ISBN</label>
+                </div>
+                <div class="form-floating mb-3">
+                    <input type="number" step="any" class="form-control" id="bookWeight" placeholder="Weight" name="weight" value="#bookData.weight#">
+                    <label for="bookWeight">Weight</label>
+                </div>
+                <div class="form-floating mb-3">
+                    <input type="number" class="form-control" id="bookPages" placeholder="Pages" name="pages" value="#bookData.pages#">
+                    <label for="bookPages">Pages</label>
+                </div>
+                <button type="submit" class="btn btn-primary">Save</button>
+            </form>
+        </bx:if>
+    </div>
+</div>
+</bx:output>

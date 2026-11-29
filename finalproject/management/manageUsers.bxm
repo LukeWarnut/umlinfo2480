@@ -1,1 +1,59 @@
-manageUsers
+<bx:output>
+<bx:param name="userId" default="-1" />
+<bx:set userService = new finalproject.common.Users() />
+
+<bx:if form.keyExists("firstName")>
+    <bx:set userService.saveUser(form.firstName, form.lastName, form.middleName, form.email, form.bio, form.userId) />
+</bx:if>
+
+<bx:set allUsers = userService.allUsers() />
+
+<div class="row">
+    <div class="col-sm-3">
+        <ul class="list-group">
+            <li>
+                <a href="#cgi.script_name#?tool=manageUsers&userId=0">
+                    New
+                </a>
+            </li>
+            <bx:loop array="#allUsers#" index="user">
+                <li>
+                    <a href="#cgi.script_name#?tool=manageUsers&userId=#user.id#">
+                        #user.firstName# #user.lastName#
+                    </a>
+                </li>
+            </bx:loop>
+        </ul>
+    </div>
+    <div class="col-sm-9">
+        <bx:if isValid("numeric", userId) AND userId gt -1>
+            <bx:set users = userService.getUserById(userId) />
+            <bx:set userData = users.len() ? users[1] : {"id":0,"firstName":"","lastName":"","middleName":"","email":"","bio":""} />
+            <form method="POST" action="#cgi.script_name#?tool=manageUsers">
+                <input type="hidden" name="userId" value="#userData.id#" />
+                <div class="form-floating mb-3">
+                    <input type="text" class="form-control" id="userFirstName" placeholder="First Name" name="firstName" value="#userData.firstName#">
+                    <label for="userFirstName">First Name</label>
+                </div>
+                <div class="form-floating mb-3">
+                    <input type="text" class="form-control" id="userLastName" placeholder="Last Name" name="lastName" value="#userData.lastName#">
+                    <label for="userLastName">Last Name</label>
+                </div>
+                <div class="form-floating mb-3">
+                    <input type="text" class="form-control" id="userMiddleName" placeholder="Middle Name" name="middleName" value="#userData.middleName#">
+                    <label for="userMiddleName">Middle Name</label>
+                </div>
+                <div class="form-floating mb-3">
+                    <input type="email" class="form-control" id="userEmail" placeholder="Email" name="email" value="#userData.email#">
+                    <label for="userEmail">Email</label>
+                </div>
+                <div class="mb-3">
+                    <label for="userBio" class="form-label">Bio</label>
+                    <textarea class="form-control" id="userBio" rows="4" placeholder="Bio" name="bio">#userData.bio#</textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Save</button>
+            </form>
+        </bx:if>
+    </div>
+</div>
+</bx:output>

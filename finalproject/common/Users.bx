@@ -1,0 +1,26 @@
+class {
+    function saveUser( required string firstName="", required string lastName="", string middleName="", required string email="", string bio="", id=0 ){
+        arguments.id = !isValid("numeric", arguments.id) ? 0 : arguments.id;
+        queryExecute("
+            INSERT INTO users (id, firstName, lastName, middleName, email, bio)
+            VALUES (:id, :firstName, :lastName, :middleName, :email, :bio)
+            ON DUPLICATE KEY UPDATE firstName=:firstName,
+            lastName=:lastName, middleName=:middleName, email=:email, bio=:bio
+        ",{
+            id: arguments.id,
+            firstName: arguments.firstName,
+            lastName: arguments.lastName,
+            middleName: arguments.middleName,
+            email: arguments.email,
+            bio: arguments.bio
+        });
+    }
+
+    function allUsers(){
+        return queryExecute("SELECT * FROM users",{},{returntype:"array"});
+    }
+
+    function getUserById( required numeric userId ){
+        return queryExecute("SELECT * FROM users WHERE id = :userId",{userId:arguments.userId},{returntype:"array"});
+    }
+}
