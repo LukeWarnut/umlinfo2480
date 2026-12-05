@@ -16,7 +16,9 @@ class {
     }
 
     function allArticles( active=-1, id=0 ){
-        var extra = active > -1 ? "where active=#active#" : "";
+        //TODO The name of the field in your table is `status`. 
+        //var extra = active > -1 ? "where active=#active#" : "";
+        var extra = active > -1 ? "where status=#active#" : "";
         extra &= id > 0 ? " and id=#id#" : "";
         return queryExecute("SELECT * FROM articles #extra#",{},{returntype:"array"});
     }

@@ -10,6 +10,7 @@
     human-readable version of the todayDate variable BUT don&#x27;t change the underlying variable.</p>
 
     <bx:output>
+    <!--- TODO: Agreed. According to the docs, this should work. Don't know why it's erroring. https://cfdocs.org/dateformat --->
         <p>Today is #dateFormat(todayDate, "dddd, mmmm d, yyyy")#</p>
     </bx:output>
 

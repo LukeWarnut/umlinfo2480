@@ -30,7 +30,9 @@
         <bx:if articleId gt -1>
             <bx:set articles = articleService.getArticleById(articleId) />
             <bx:set articleData = articles.len() ? articles[1] : {"id":0,"title":"","description":"","status":0} />
-            <form method="POST" action="#cgi.script_name#" >
+            <!--- TODO: The form also needs the tool added to the action so the page knows to include that code --->
+            <form method="POST" action="#cgi.script_name#?tool=manageArticles" >
+            <!---<form method="POST" action="#cgi.script_name#" > --->
                 <input type="hidden" name="articleId" value="#articleData.id#" />
                 <div class="form-floating mb-3">
                     <input type="text" class="form-control" id="floatingInput" placeholder="Article Title" name="title" value="#articleData.title#">

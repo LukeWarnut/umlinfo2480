@@ -1,8 +1,10 @@
 class {
     function saveUser( required string firstName="", required string lastName="", string middleName="", required string email="", string bio="", id=0 ){
         arguments.id = !isValid("numeric", arguments.id) ? 0 : arguments.id;
+        //TODO The name of the table in your database is `people`. This query should match that. 
         queryExecute("
-            INSERT INTO users (id, firstName, lastName, middleName, email, bio)
+            INSERT INTO people (id, firstName, lastName, middleName, email, bio)
+            -- INSERT INTO users (id, firstName, lastName, middleName, email, bio)
             VALUES (:id, :firstName, :lastName, :middleName, :email, :bio)
             ON DUPLICATE KEY UPDATE firstName=:firstName,
             lastName=:lastName, middleName=:middleName, email=:email, bio=:bio
@@ -17,10 +19,13 @@ class {
     }
 
     function allUsers(){
-        return queryExecute("SELECT * FROM users",{},{returntype:"array"});
+        //TODO The name of the table in your database is `people`. This query should match that. 
+        return queryExecute("SELECT * FROM people",{},{returntype:"array"});
+        //return queryExecute("SELECT * FROM users",{},{returntype:"array"});
     }
 
     function getUserById( required numeric userId ){
-        return queryExecute("SELECT * FROM users WHERE id = :userId",{userId:arguments.userId},{returntype:"array"});
+        //TODO The name of the table in your database is `people`. This query should match that. 
+        return queryExecute("SELECT * FROM people WHERE id = :userId",{userId:arguments.userId},{returntype:"array"});
     }
 }
