@@ -1,10 +1,10 @@
 class {
-    function saveBook( required string isbn13="", required string title="", required string isbn="", required string weight="", required string pages="",publisherId=0 ){
+    function saveBooks( required string isbn13="", required string title="", required string isbn="", required string weight="", required string pages="", publisherId=0, image="" ){
         queryExecute("
-            INSERT into books (isbn13, title, isbn, weight, pages, publisherId)
-            VALUES (:isbn13, :title, :isbn, :weight, :pages, :publisherId)
+            INSERT into books (isbn13, title, isbn, weight, pages, publisherId, image)
+            VALUES (:isbn13, :title, :isbn, :weight, :pages, :publisherId, :image)
             ON DUPLICATE KEY UPDATE title=:title,
-            isbn=:isbn,weight=:weight,pages=:pages,publisherId=:publisherId
+            isbn=:isbn,weight=:weight,pages=:pages,publisherId=:publisherId,image=:image
         ",{
             isbn13: arguments.isbn13,
             title: arguments.title,
@@ -12,6 +12,7 @@ class {
             weight: arguments.weight,
             pages: arguments.pages
             publisherId: arguments.publisherId
+            image:arguments.image
         });
     }
 
