@@ -1,6 +1,7 @@
 <bx:output>
 <bx:param name="isbn13" default="-1" />
 <bx:set bookService = new finalproject.common.Books() />
+<bx:set publisherService = new finalProject.common.Publishers() />
 
 <bx:if form.keyExists("isbn13") AND len(trim(form.isbn13))>
     <bx:set bookService.saveBook(form.isbn13, form.title, form.isbn, form.weight, form.pages) />
@@ -27,6 +28,7 @@
     </div>
     <div class="col-sm-9">
         <bx:if isbn13 neq "-1" AND len(trim(isbn13))>
+                <bx:set publishers = publisherService.allPublishers() />
             <bx:set books = bookService.getBookById(isbn13) />
             <bx:set bookData = books.len() ? books[1] : {"isbn13":"","title":"","isbn":"","weight":"","pages":""} />
             <form method="POST" action="#cgi.script_name#?tool=manageBooks">
@@ -54,5 +56,14 @@
             </form>
         </bx:if>
     </div>
+                <div class="form-floating mb-3">
+                    <select name="publisherId" class="form-select" aria-label="Default select example" id="publisherId">
+                        <option value="">Select Publisher</option>
+                        <bx:loop array="#publishers#" index="publisher">
+                            <option value="#publisher.id#" #bookData.publisherId eq publisher.id ? "selected" : ""#>#publisher.name#</option>
+                        </bx:loop>
+                    </select>
+                    <label for="publisherId">Publisher</label>    
+                </div>
 </div>
 </bx:output>
