@@ -10,8 +10,9 @@
     human-readable version of the todayDate variable BUT don&#x27;t change the underlying variable.</p>
 
     <bx:output>
-    <!--- TODO: Agreed. According to the docs, this should work. Don't know why it's erroring. https://cfdocs.org/dateformat --->
-        <p>Today is #dateFormat(todayDate, "dddd, mmmm d, yyyy")#</p>
+    <!--- TODO: Agreed. I think this is what you were going for. BoxLang uses the Java format letters and abreviations: https://docs.oracle.com/javase/8/docs/api/java/text/SimpleDateFormat.html --->
+        <p>Today is #dateFormat(todayDate, "EEE, MMMM d, yyyy")#</p>
+        <!--- <p>Today is #dateFormat(todayDate, "dddd, mmmm d, yyyy")#</p> --->
     </bx:output>
 
     <hr/>
