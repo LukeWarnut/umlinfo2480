@@ -40,6 +40,7 @@
                 <bx:set publishers = publisherService.allPublishers() />
             <bx:set books = bookService.getBookById(isbn13) />
             <bx:set bookData = books.len() && isbn13 neq "" ? books[1] : {"isbn13":"","title":"","isbn":"","weight":"","pages":"",image:""} />
+            <bx:set authorInfo=bookService.bookCredits(isbn13=bookData.isbn13) />
             <form method="POST" action="#cgi.script_name#?tool=manageBooks" enctype="multipart/form-data" >
                 <div class="form-floating mb-3">
                     <input type="text" class="form-control" id="bookIsbn13" placeholder="ISBN13" name="isbn13" value="#bookData.isbn13#">

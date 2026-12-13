@@ -35,4 +35,11 @@ class {
                 roleId:arguments.roleId
             });
     }
+
+    function bookCredits( required string isbn13="" ){
+        return queryExecute("SELECT * FROM bookCredit 
+            left outer join people on bookCredit.personId=people.id
+            left outer join roles on bookCredit.roleId=roles.id
+            where isbn13=:isbn13",{isbn13:arguments.isbn13},{returntype:"array"});
+    }
 }
