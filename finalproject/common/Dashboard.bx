@@ -1,0 +1,23 @@
+class {
+
+    function dashboardCounts(){
+        return queryExecute("
+        -- We start off with a select statement since we are retrieving data
+        SELECT 
+
+        -- This counts the number of rows in our books table and aliases that column as bookcount
+        (SELECT count(*) FROM books) as bookCount, 
+
+        -- This counts the number of rows in our publishers table and aliases that column as publisherCount
+        (SELECT count(*) FROM publishers) as publisherCount,
+
+        -- This counts the number of rows in our people table and aliases that column as peopleCount
+        (select count(*) from people) as peopleCount
+
+        -- This is the end ouf the query. It returns an array with one structure in it. Since all we want is 
+        -- that one item, we have it return just the first row to us.
+        ",{},{returntype:"array"})[1];
+    }
+
+}
+
