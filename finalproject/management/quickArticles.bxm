@@ -1,3 +1,8 @@
+<bx:if form.keyExists("id")>
+    <bx:set form.active = form.keyExists("active") ? form.active : 0 />
+    <bx:set new finalProject.common.Articles().quickDisable(form.id,form.active) />
+</bx:if>
+
 <bx:set activeArticles = new finalProject.common.Articles().allArticles() />
 
 <bx:output>
