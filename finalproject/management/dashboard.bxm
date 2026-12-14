@@ -4,10 +4,10 @@
     <div class="col-sm-3">
         <bx:include template="./inventoryCounts.bxm" />
     </div>
-    <div class="col-sm-4">
-        2
+    <div class="col-sm-3">
+        <bx:include template="./publisherStocks.bxm" />
     </div>
-    <div class="col-sm-4">
+    <div class="col-sm-3">
         3
     </div>
 </div>  

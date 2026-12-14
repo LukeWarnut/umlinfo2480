@@ -19,5 +19,13 @@ class {
         ",{},{returntype:"array"})[1];
     }
 
+    function publisherStock(){
+        return queryExecute("SELECT p.name, count(b.isbn13) as bookCount
+        FROM publishers p
+        LEFT JOIN books b ON p.id = b.publisherId
+        GROUP BY p.name
+        order by bookCount desc
+        ",{},{returntype:"array"});
+    }
 }
 
