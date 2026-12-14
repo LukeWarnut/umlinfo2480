@@ -42,4 +42,9 @@ class {
             left outer join roles on bookCredit.roleId=roles.id
             where isbn13=:isbn13",{isbn13:arguments.isbn13},{returntype:"array"});
     }
+
+    function searchBooks( isbn13="", title="" ){
+        return queryExecute("SELECT * FROM books where (isbn13=:isbn or title like :title)",
+            {isbn:isbn13, title="%#title#%"},{returntype:"array"});
+    }
 }
