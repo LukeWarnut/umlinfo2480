@@ -2,7 +2,7 @@
 <bx:set allArticles = articleService.allArticles( active=1) />
 
 <nav class="navbar navbar-expand-lg navbar-light bg-light">
-    <a class="navbar-brand" href="#">
+    <a class="navbar-brand" href="/finalproject/public/">
         <img src="/images/rdb.png" alt="Read Dees Books Logo"/>
     </a>
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
@@ -13,12 +13,12 @@
     <div class="collapse navbar-collapse" id="navbarSupportedContent">
         <ul class="navbar-nav mr-auto">
             <li class="nav-item">
-                <a class="nav-link" href="/finalProject/public">Home </a>
+                <a class="nav-link" href="/finalproject/public">Home </a>
             </li>
             <bx:output>
                 <bx:loop array="#allArticles#" index="article">
                     <li class="nav-item">
-                        <a class="nav-link" href="#cgi.script_name#?articleId=#article.id#&tool=articles">#article.title#</a>
+                        <a class="nav-link" href="#cgi.script_name#?articleId=#article.id#&amp;tool=articles">#article.title#</a>
                     </li>
                 </bx:loop>
             </bx:output>

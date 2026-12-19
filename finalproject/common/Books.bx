@@ -1,50 +1,69 @@
 class {
-    function saveBooks( required string isbn13="", required string title="", required string isbn="", required string weight="", required string pages="", publisherId=0, image="" ){
+    function saveBooks( required string isbn13="", required string title="", required string isbn="", required string weight="", required string pages="", publisherId=0 ){
+        arguments.weight = isValid("numeric", arguments.weight) && len(trim(arguments.weight)) ? arguments.weight : 0;
+        arguments.pages = isValid("numeric", arguments.pages) && len(trim(arguments.pages)) ? arguments.pages : 0;
+        arguments.publisherId = isValid("numeric", arguments.publisherId) && arguments.publisherId > 0 ? arguments.publisherId : 0;
         queryExecute("
-            INSERT into books (isbn13, title, isbn, weight, pages, publisherId, image)
-            VALUES (:isbn13, :title, :isbn, :weight, :pages, :publisherId, :image)
+            INSERT INTO books (ISBN13, title, ISBN, weight, pages, publisherId)
+            VALUES (:isbn13, :title, :isbn, :weight, :pages, NULLIF(:publisherId, 0))
             ON DUPLICATE KEY UPDATE title=:title,
-            isbn=:isbn,weight=:weight,pages=:pages,publisherId=:publisherId,image=:image
+            ISBN=:isbn, weight=:weight, pages=:pages, publisherId=NULLIF(:publisherId, 0)
         ",{
             isbn13: arguments.isbn13,
             title: arguments.title,
             isbn: arguments.isbn,
             weight: arguments.weight,
-            pages: arguments.pages
+            pages: arguments.pages,
             publisherId: arguments.publisherId
-            image:arguments.image
         });
     }
 
     function allBooks(){
-        return queryExecute("SELECT * FROM books",{},{returntype:"array"});
+        return queryExecute("SELECT ISBN13 AS isbn13, title, ISBN AS isbn, weight, binding, pages, publisherId, language FROM books",{},{returntype:"array"});
     }
 
     function getBookById( required string isbn13 ){
-        return queryExecute("SELECT * FROM books WHERE isbn13 = :isbn13",{isbn13:arguments.isbn13},{returntype:"array"});
+        return queryExecute("SELECT ISBN13 AS isbn13, title, ISBN AS isbn, weight, binding, pages, publisherId, language FROM books WHERE ISBN13 = :isbn13",{isbn13:arguments.isbn13},{returntype:"array"});
     }
 
-    function saveAuthor( required string isbn13="", required numeric personId=0, required numeric roleId=0 ){
-        queryExecute("
-                INSERT into bookCredit (isbn13, personId, roleId) 
-                VALUES (:isbn13, :personId, :roleId) 
-                ON DUPLICATE KEY UPDATE roleId=:roleId
-            ",{
-                isbn13:arguments.isbn13,
-                personId:arguments.personId,
-                roleId:arguments.roleId
-            });
+    function saveAuthor( required string isbn13="", personId=0, roleId=0 ){
+        arguments.personId = isValid("numeric", arguments.personId) ? arguments.personId : 0;
+        arguments.roleId = isValid("numeric", arguments.roleId) ? arguments.roleId : 0;
+        if( !len(trim(arguments.isbn13)) || arguments.personId <= 0 || arguments.roleId <= 0 ){
+            return;
+        }
+        var existing = queryExecute(
+            "SELECT id FROM bookCredit WHERE ISBN13 = :isbn13 AND personId = :personId",
+            {isbn13:arguments.isbn13, personId:arguments.personId},
+            {returntype:"array"}
+        );
+        if( existing.len() ){
+            queryExecute(
+                "UPDATE bookCredit SET roleId = :roleId WHERE ISBN13 = :isbn13 AND personId = :personId",
+                {isbn13:arguments.isbn13, personId:arguments.personId, roleId:arguments.roleId}
+            );
+        } else {
+            queryExecute(
+                "INSERT INTO bookCredit (ISBN13, personId, roleId) VALUES (:isbn13, :personId, :roleId)",
+                {isbn13:arguments.isbn13, personId:arguments.personId, roleId:arguments.roleId}
+            );
+        }
     }
 
     function bookCredits( required string isbn13="" ){
-        return queryExecute("SELECT * FROM bookCredit 
-            left outer join people on bookCredit.personId=people.id
-            left outer join roles on bookCredit.roleId=roles.id
-            where isbn13=:isbn13",{isbn13:arguments.isbn13},{returntype:"array"});
+        return queryExecute("SELECT bookCredit.id AS creditId, bookCredit.ISBN13 AS isbn13,
+            bookCredit.personId, people.firstname, people.lastname,
+            bookCredit.roleId, roles.name AS roleName
+            FROM bookCredit
+            LEFT OUTER JOIN people ON bookCredit.personId = people.id
+            LEFT OUTER JOIN roles ON bookCredit.roleId = roles.id
+            WHERE bookCredit.ISBN13 = :isbn13",{isbn13:arguments.isbn13},{returntype:"array"});
     }
 
     function searchBooks( isbn13="", title="" ){
-        return queryExecute("SELECT * FROM books where (isbn13=:isbn or title like :title)",
-            {isbn:isbn13, title="%#title#%"},{returntype:"array"});
+        return queryExecute("SELECT ISBN13 AS isbn13, title, ISBN AS isbn, weight, binding, pages, publisherId, language
+            FROM books
+            WHERE (ISBN13 = :isbn OR title LIKE :title)",
+            {isbn: trim(arguments.isbn13), title: "%" & trim(arguments.title) & "%"},{returntype:"array"});
     }
 }

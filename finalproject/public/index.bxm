@@ -10,14 +10,16 @@
 <body>
 
 <bx:param name="tool" default="carousel" />
+<bx:set validTools = "carousel,details,articles" />
+<bx:if !listFindNoCase(validTools, tool)>
+    <bx:set tool = "carousel" />
+</bx:if>
 <div id="wrapper" class="container">
     <bx:include template="header.bxm" />
     <bx:include template="horizontalnav.bxm" />
     <div id="maincontent" class="row">
         <section id="center" class="col-sm-9 order-last">
-            <bx:output>
-                <bx:include template="#tool#.bxm" />
-            </bx:output>
+            <bx:include template="#tool#.bxm" />
         </section>
         <section id="left" class="col-sm-3 order-first">
             <bx:include template="genrenav.bxm" />

@@ -27,10 +27,10 @@
         </ul>
     </div>
     <div class="col-sm-9">
-        <bx:if articleId gt -1>
+        <bx:if isValid("numeric", articleId) AND articleId >= 0>
             <bx:set articles = articleService.getArticleById(articleId) />
             <bx:set articleData = articles.len() ? articles[1] : {"id":0,"title":"","description":"","status":0} />
-            <form method="POST" action="#cgi.script_name#" >
+            <form method="POST" action="#cgi.script_name#?tool=manageArticles" >
                 <input type="hidden" name="articleId" value="#articleData.id#" />
                 <div class="form-floating mb-3">
                     <input type="text" class="form-control" id="floatingInput" placeholder="Article Title" name="title" value="#articleData.title#">
@@ -41,7 +41,7 @@
                     <textarea class="form-control" placeholder="Leave a comment here" id="floatingTextarea" name="description">#articleData.description#</textarea>
                 </div>
                 <div class="form-check">
-                    <input class="form-check-input" type="checkbox" value="1" id="checkDefault" name="active" #articleData.status==1 ? "checked" : ""#>
+                    <input class="form-check-input" type="checkbox" value="1" id="checkDefault" name="active" #val(articleData.status) eq 1 ? "checked" : ""#>
                     <label class="form-check-label" for="checkDefault">
                         Active
                     </label>
@@ -56,9 +56,6 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/hugerte@1.0.15/skins/ui/oxide/skin.min.css">
 <script type="text/javascript">
     hugerte.init({
-    selector: 'textarea',  // change this value according to your HTML
-    plugins: 'a_hugerte_plugin',
-    a_plugin_option: true,
-    a_configuration_option: 400
+    selector: 'textarea'
 });
 </script>

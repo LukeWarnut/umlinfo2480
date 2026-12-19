@@ -24,7 +24,7 @@
                         <form method="POST">
                             <input type="hidden" name="id" value="#article.id#">
                             <input class="form-check-input" name="active" type="checkbox" value="1" id="article#article.id#" role="switch" 
-                                #article.active eq 1 ? "checked" : ""# 
+                                #val(article.status) eq 1 ? "checked" : ""# 
                                 onchange="this.form.submit()">
                         </form>
                      </div>

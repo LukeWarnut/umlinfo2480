@@ -10,6 +10,10 @@
 <body>
 <bx:param name="tool" default="dashboard" />
 <bx:param name="currClass" default="" />
+<bx:set validTools = "dashboard,manageArticles,manageBooks,managePublishers,manageRoles,manageUsers" />
+<bx:if !listFindNoCase(validTools, tool)>
+    <bx:set tool = "dashboard" />
+</bx:if>
 <div id="wrapper" class="container">
     <bx:include template="header.bxm" />
     <div id="horizontalnav" class="row">

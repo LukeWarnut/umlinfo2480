@@ -16,12 +16,31 @@ class {
     }
 
     function allArticles( active=-1, id=0 ){
-        var extra = active > -1 ? "where active=#active#" : "";
-        extra &= id > 0 ? " and id=#id#" : "";
-        return queryExecute("SELECT * FROM articles #extra#",{},{returntype:"array"});
+        var sql = "SELECT * FROM articles WHERE 1=1";
+        var params = {};
+        if( isValid("numeric", arguments.active) && arguments.active > -1 ){
+            sql &= " AND status = :status";
+            params["status"] = toString(arguments.active);
+        }
+        if( isValid("numeric", arguments.id) && arguments.id > 0 ){
+            sql &= " AND id = :id";
+            params["id"] = arguments.id;
+        }
+        return queryExecute(sql,params,{returntype:"array"});
     }
 
     function getArticleById( required numeric articleId ){
         return queryExecute("SELECT * FROM articles WHERE id = :articleId",{articleId:arguments.articleId},{returntype:"array"});
+    }
+
+    function quickDisable(id,active=1){
+        if( !isValid("numeric", arguments.id) ){
+            return;
+        }
+        arguments.active = !isValid("numeric", arguments.active) ? 0 : arguments.active;
+        queryExecute("UPDATE articles SET status = :status WHERE id = :id",{
+            status: toString(arguments.active),
+            id: arguments.id
+        });
     }
 }

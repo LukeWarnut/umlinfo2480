@@ -22,9 +22,4 @@ class {
     function getPublisherById( required numeric publisherId ){
         return queryExecute("SELECT * FROM publishers WHERE id = :publisherId",{publisherId:arguments.publisherId},{returntype:"array"});
     }
-
-    function quickDisable(id,active=1){
-        queryExecute("update articles set active=:active where id=#id#",{active:arguments.active,id:arguments.id});
-    }
-
 }

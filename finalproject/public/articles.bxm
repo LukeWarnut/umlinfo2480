@@ -1,5 +1,9 @@
 <bx:param name="articleId" default="0" />
-<bx:set currentArticle = articleService.allArticles(id=articleId) />
+<bx:set articleService = new finalProject.common.Articles() />
+<bx:set currentArticle = [] />
+<bx:if isValid("numeric", articleId) && articleId gt 0>
+    <bx:set currentArticle = articleService.allArticles(active=1, id=articleId) />
+</bx:if>
 <bx:output>
     <bx:if currentArticle.len() EQ 0>
         <h2>Article Not Found</h2>

@@ -2,12 +2,12 @@
 <bx:set allRoles = new finalProject.common.Roles().allRoles() />
 
 <bx:output>
-<form action="#cgi.script_name#?tool=manageBooks" method="POST" enctype="multipart/form-data">
+<form action="#cgi.script_name#?tool=manageBooks" method="POST">
     <input type="hidden" name="authorisbn13" value="#bookData.isbn13#">
     <div class="row">
         <div class="col-5">
             <div class="form-floating mb-3">
-                <select name="personId" class="form-select" aria-label="Choose an Author" id="authorId">
+                <select name="personId" class="form-select" aria-label="Choose an Author" id="authorId" required>
                     <option value=""></option>
                     <bx:loop array="#allAuthors#" index="author">
                         <option value="#author.id#">#author.firstName# #author.lastName#</option>
@@ -18,7 +18,7 @@
         </div>
         <div class="col-5">
             <div class="form-floating mb-3">
-                <select name="roleId" class="form-select" aria-label="Choose a Role" id="roleId">
+                <select name="roleId" class="form-select" aria-label="Choose a Role" id="roleId" required>
                     <option value=""></option>
                     <bx:loop array="#allRoles#" index="role">
                         <option value="#role.id#">#role.name#</option>

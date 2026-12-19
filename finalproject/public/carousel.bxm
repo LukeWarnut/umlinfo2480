@@ -3,6 +3,7 @@
             <button data-bs-target="#carouselExampleCaptions" data-bs-slide-to="0" class="active"></button>
             <button data-bs-target="#carouselExampleCaptions" data-bs-slide-to="1"></button>
             <button data-bs-target="#carouselExampleCaptions" data-bs-slide-to="2"></button>
+            <button data-bs-target="#carouselExampleCaptions" data-bs-slide-to="3"></button>
         </div>
         <div class="carousel-inner">
             <div class="carousel-item active">
